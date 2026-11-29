@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """本地 Ollama 串行 agent：计划→执行→观察→反思→交付，每步压缩交接。"""
 
 import argparse
@@ -48,12 +49,12 @@ def mock(s, system):
     if "规划器" in system:
         if s["i"] == 0:
             return '{"thought":"先看目录","tool":"list_dir","args":{"path":"."}}'
-        return '{"thought":"答案明确","tool":"done","args":{"answer":"mock 完成"}}'
+        return '{"thought":"答案明确","tool":"done","args":{"answer":"模拟完成"}}'
     if "评审器" in system:
-        return '{"decision":"%s","summary":"mock 评审"}' % ("finish" if s["i"] >= 1 else "continue")
+        return '{"decision":"%s","summary":"模拟评审"}' % ("finish" if s["i"] >= 1 else "continue")
     if "拆分器" in system:
         return '{"tasks":[{"text":"继续推进"}]}'
-    return "mock 输出"
+    return "模拟输出"
 
 
 def call(s, key, system, user, js=False):
@@ -458,7 +459,7 @@ def init(a):
     os.makedirs(s["root"], exist_ok=True)
     save(sp(a.state), s)
     print(f"已初始化 {sp(a.state)}\n目标：{goal}\n头部AI：{models['head']}｜从AI：{'启用' if sub else '关闭'} {pool}\n"
-          f"shell 安全模式：{mode}｜API：{provider}\n下一步：python local_super_agent.py next")
+          f"shell 安全模式：{mode}｜API：{provider}\n下一步：python local_super_agent_zh.py next")
 
 def show(a):
     s = load(sp(a.state))
