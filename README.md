@@ -45,10 +45,14 @@ Agent 核心纯 Python 标准库编写、无第三方依赖；CLI 界面需 rich
 
 ## Thanks
 
-感谢workbuddy,deepseek,kimi，hy4等的帮忙！
-感谢endfiled的精神支持！（对了这个H本身是宏山的意思）
-以及感谢来看这个项目的各位！
-这是我第一个项目，求求给个star吧！
+感谢workbuddy,deepseek,kimi，hy4等的帮忙！<br>
+感谢endfiled的精神支持！（对了这个H本身是宏山的意思）<br>
+以及感谢来看这个项目的各位！<br>
+这是我第一个项目，求求给个star吧！<br>
+
+## 部分原仓库
+
+ollama:https://github.com/ollama/ollama
 
 ## License
 
