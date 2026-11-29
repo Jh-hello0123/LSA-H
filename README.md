@@ -1,7 +1,7 @@
 # LSA-H (Local Super Agent-Hybrid)
 
 一个专为低显存设备（如 6GB 显卡）设计的轻量级本地 Agent 框架。
-纯 Python 标准库编写，无第三方依赖，支持本地 Ollama 与云端 OpenAI 兼容接口。
+Agent 核心纯 Python 标准库编写、无第三方依赖；CLI 界面需 rich。支持本地 Ollama 与云端 OpenAI 兼容接口。
 准确来说，就是为本地准备的（否则就不会是单车道了）
 
 ## 特性
