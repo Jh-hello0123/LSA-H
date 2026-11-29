@@ -13,29 +13,35 @@
 
 ## 快速开始
 
+命令行入口为 `agent_cli.py`（依赖 rich，先装一下：`python -m pip install rich`）。默认中文，加 `--lang en` 切英文。
+
 ### 1. 初始化任务
 
-`python local_super_agent.py init --goal "创建一个 test.txt，写入 hello，然后读取验证" --head-model "qwen2.5-coder:latest" --shell-mode confirm`
+`python agent_cli.py init --goal "创建一个 test.txt，写入 hello，然后读取验证" --head "qwen2.5-coder:latest" --shell-mode confirm`
 
 ### 2. 运行 Agent
 
 全自动跑（最多 10 步）：
 
-`python local_super_agent.py auto --steps 10`
+`python agent_cli.py auto --steps 10`
 
 或者手动单步推：
 
-`python local_super_agent.py next`
+`python agent_cli.py next`
 
 ### 3. 查看状态
 
-`python local_super_agent.py show`
+`python agent_cli.py show`
+
+交互式界面（含帮助、语言切换、重置）：
+
+`python agent_cli.py repl`
 
 ## 进阶：使用云端 API（未验证）
 
 不跑本地模型，直接接云端（例如硅基流动）：
 
-`python local_super_agent.py init --goal "你的任务" --api-provider openai --api-base "https://api.siliconflow.cn/v1" --api-key "sk-xxx" --head-model "Qwen/Qwen2.5-Coder-32B-Instruct"`
+`python agent_cli.py init --goal "你的任务" --api-provider openai --api-base "https://api.siliconflow.cn/v1" --api-key "sk-xxx" --head "Qwen/Qwen2.5-Coder-32B-Instruct"`
 
 ## Thanks
 
