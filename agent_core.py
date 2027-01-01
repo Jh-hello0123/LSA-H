@@ -29,8 +29,8 @@ def set_lang(lang):
     LANG = lang
 
 
-def tpl(key, **kw):
-    s = T[key]
+def tpl(name, **kw):
+    s = T[name]
     for k, v in kw.items():
         s = s.replace("__" + k.upper() + "__", str(v))
     return s
