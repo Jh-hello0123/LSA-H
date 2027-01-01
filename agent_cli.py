@@ -23,7 +23,7 @@ except ImportError:
 
 C = Console()
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = {"zh": "local_super_agent_zh.py", "en": "local_super_agent_en.py"}
+SCRIPTS = {"zh": "agent_core.py", "en": "agent_core.py"}
 BOOL_FLAGS = {"mock", "no-sub", "join", "no-handoff"}
 BANNER = """
 
@@ -133,7 +133,7 @@ def emit(line):
         C.print(Text(line, style=STYLES["error"] if line.startswith(("错误", "error:")) else None))
 
 def call(lang, state, cmd, extra=()):
-    args = [sys.executable, "-X", "utf8", script(lang), cmd, "--state", state_of(state), *extra]
+    args = [sys.executable, "-X", "utf8", script(lang), "--lang", lang, cmd, "--state", state_of(state), *extra]
     p = subprocess.Popen(args, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          text=True, encoding="utf-8", errors="replace")
     for line in p.stdout:
